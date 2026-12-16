@@ -156,34 +156,71 @@ function draw(canvas) {
     ctx.stroke()
   }
 }
+// Paint the same curved bands at two scales behind each glass surface.
 function background(){
   const canvas=$('backdrop')
+  const width=innerWidth, height=innerHeight
+  const dark=document.documentElement.dataset.theme==='dark'
   const ctx=canvas.getContext('2d')
-  canvas.width=innerWidth
-  canvas.height=innerHeight
-  ctx.scale(innerWidth,innerHeight)
-  for(let i=0;i<9;i++){
-    const x=i*.21-.4
-    const gradient=ctx.createLinearGradient(x,0,x+.52,.25)
-    gradient.addColorStop(0,'#00473d00')
-    gradient.addColorStop(.67,'#00473d55')
-    gradient.addColorStop(.72,'#00bf942d')
-    gradient.addColorStop(1,'#02bd9c00')
-    ctx.fillStyle=gradient
-    ctx.beginPath()
-    ctx.moveTo(x,0)
-    ctx.bezierCurveTo(x+.6,.38,x-.4,.54,x-.32,1)
-    ctx.lineTo(x+.28,1)
-    ctx.bezierCurveTo(x+.32,.5,x+.84,.3,x+.6,0)
-    ctx.fill()
+  canvas.width=width
+  canvas.height=height
+  const field=document.createElement('canvas')
+  field.width=width
+  field.height=height
+  const pen=field.getContext('2d')
+  const unit=Math.max(540,Math.min(width,height*1.6))
+  pen.fillStyle=dark?'#001e1a':'#90dac7'
+  pen.fillRect(0,0,width,height)
+  function band(x,y,angle,stretch,radius){
+    pen.save()
+    pen.translate(width*x,height*y)
+    pen.rotate(angle)
+    pen.scale(stretch,1)
+    const size=unit*radius
+    const shade=pen.createRadialGradient(0,0,0,0,0,size)
+    const stops=dark?['#00120f00','#001912','#006854','#00c39a','#adffe7','#016b51','#00221c00']:
+      ['#d4fff200','#d4fff2','#72d6bc','#008468','#caffef','#00ab84','#00624c00']
+    ;[0,.52,.76,.87,.885,.91,1].forEach((p,i)=>shade.addColorStop(p,stops[i]))
+    pen.fillStyle=shade
+    pen.fillRect(-size,-size,size*2,size*2)
+    pen.restore()
+  }
+  band(.2,.09,-.61,1.85,.49)
+  band(.88,.81,-.8,1.94,.31)
+  band(.28,1.18,-.42,1.65,.34)
+  ctx.drawImage(field,0,0)
+  const panels=document.querySelectorAll('form,section,#stats,#status,.intro')
+  for(const panel of panels){
+    const {x,y,width:w,height:h}=panel.getBoundingClientRect()
+    if(!w||!h||y>height||y+h<0) continue
+    const radius=parseFloat(getComputedStyle(panel).borderTopLeftRadius)
+    for(const [inset,zoom] of [[0,1.26],[5,1.08]]){
+      ctx.save()
+      ctx.beginPath()
+      ctx.roundRect(x+inset,y+inset,w-2*inset,h-2*inset,Math.max(0,radius-inset))
+      ctx.clip()
+      ctx.translate(x+w/2,y+h/2)
+      ctx.scale(zoom,zoom)
+      ctx.drawImage(field,-x-w/2,-y-h/2)
+      ctx.restore()
+    }
   }
 }
+let frame
+function scheduleGlass(){
+  cancelAnimationFrame(frame)
+  frame=requestAnimationFrame(background)
+}
+const glassObserver=new ResizeObserver(scheduleGlass)
+document.querySelectorAll('form,section,#stats,#status,.intro').forEach(panel=>glassObserver.observe(panel))
+window.addEventListener('scroll',scheduleGlass,{passive:true})
 function paint(){background();draw($('art'));draw($('banner'))}
 window.addEventListener('resize',paint)
 function theme(dark){
   document.documentElement.dataset.theme=dark?'dark':'light'
   $('theme').textContent=dark?'\u2600':'\u263e'
   localStorage.theme=document.documentElement.dataset.theme
+  scheduleGlass()
 }
 theme(localStorage.theme==='dark')
 $('theme').onclick=()=>theme(localStorage.theme!=='dark')

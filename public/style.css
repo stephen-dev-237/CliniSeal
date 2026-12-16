@@ -135,28 +135,24 @@ header button{background:#ffffff19}
   --wash: #001f2059;
   --depth: #000f0b5e;
 }
-#backdrop {
-  opacity: 1;
-  background:
-    radial-gradient(ellipse 58% 83% at 91% 116%,transparent 63%,#00785d65 72%,#e1fff977 73%,transparent 86%),
-    radial-gradient(ellipse 63% 86% at 11% 3%,transparent 52%,#00725f70 68%,#e7fffdd9 69%,transparent 79%),
-    linear-gradient(126deg,#00735e,#bff7e7 29%,#77cdb8 53%,#e1fff6 72%,#00876a);
-}
-[data-theme=dark] #backdrop {
-  background:
-    radial-gradient(ellipse 58% 83% at 91% 116%,transparent 57%,#009374 72%,#64ffda94 73%,#00725c 75%,transparent 86%),
-    radial-gradient(ellipse 63% 86% at 11% 3%,transparent 44%,#006e59 67%,#7bfde699 68%,#009a78 69%,transparent 79%),
-    linear-gradient(126deg,#004b42,#001a18 38%,#008269 58%,#003732 73%,#001411);
-}
+
+#backdrop {opacity:1}
 form,section,#stats,#status,.receipt,pre,header,.intro {
-  background: linear-gradient(132deg,var(--glint),transparent 34%,transparent 70%,#ffffff14),var(--mist);
-  border: 1px solid var(--edge);
-  border-bottom-color: color-mix(in srgb,var(--edge) 55%, transparent);
-  box-shadow: inset 0 1px 1px #ffffff70,inset 1px 0 1px #ffffff35,inset 0 -1px 2px #ffffff24,0 12px 38px var(--depth);
-  -webkit-backdrop-filter: blur(13px) saturate(145%);
-  backdrop-filter: blur(13px) saturate(145%);
+  background:linear-gradient(125deg,#ffffff6b,transparent 26%,#ffffff0a 50%,#ffffff46 100%),#f2fffa61;
+  border:1px solid #ffffffbd;
+  border-top-color:#ffffff;
+  border-bottom-color:#ffffff8c;
+  box-shadow:inset 1px 1px 2px #ffffffb0,inset -1px -2px 2px #ffffff77,inset 0 0 12px #ffffff60,0 2px 3px #00372e33,0 15px 32px #00392f33;
+  -webkit-backdrop-filter:blur(9px) saturate(125%);
+  backdrop-filter:blur(9px) saturate(125%);
 }
-header,.intro {background:linear-gradient(115deg,#002a24da,#004d41aa);border-color:#dafef949}
+[data-theme=dark] :is(form,section,#stats,#status,.receipt,pre) {
+  background:linear-gradient(130deg,#ffffff25,transparent 33%,#c2fff509 72%,#efffff1f),#001b196e;
+  border-color:#e2fffc55;
+  border-top-color:#e2fffca1;
+  box-shadow:inset 1px 1px 2px #ffffff66,inset -1px -2px 2px #cffffc47,inset 0 0 14px #ffffff1e,0 12px 36px #0006;
+}
+header,.intro {background:linear-gradient(115deg,#002a24d9,#004d4199);border-color:#dafef949}
 header {border-width:0 0 1px}
 #status {border-radius:14px}
 #theme {background:var(--paper);backdrop-filter:blur(16px)}
