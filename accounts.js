@@ -23,6 +23,18 @@ export function accounts(directory,keys) {
   }
   const insert=db.prepare('INSERT INTO users VALUES(?,?,?,?)')
   const lookup=db.prepare('SELECT * FROM users WHERE name=?')
+  // Restore the configured demo account on hosts with ephemeral disks.
+  const credential=process.env.CLINISEAL_DEMO_SCRYPT
+  if(credential) {
+    if(!/^[a-f0-9]{64}:[a-f0-9]{128}$/.test(credential)) throw Error('Invalid demo configuration')
+    const [salt,digest]=credential.split(':')
+    const existing=lookup.get('demo')
+    if(!existing) insert.run('demo',salt,Buffer.from(digest,'hex'),'demo')
+    else if(existing.role==='demo') {
+      db.prepare("UPDATE users SET salt=?,digest=? WHERE name='demo'").run(salt,Buffer.from(digest,'hex'))
+    } else throw Error('Demo username in use')
+    console.log('Demo account ready')
+  }
   async function handle(req,res,origin) {
     const url=new URL(req.url,origin)
     const send=(status,message)=>res.writeHead(status,{'Content-Type':'application/json'}).end(JSON.stringify(message))
