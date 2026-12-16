@@ -115,3 +115,60 @@ header button{background:#ffffff19}
 #status:empty{display:none}
 #summary{overflow-wrap:anywhere}
 @media(max-width:760px){#login{display:block}article{padding:14px}aside{height:19svh}form{margin-top:-28px}#stats div{min-width:50%}#theme{right:12px}header{padding-right:60px}}
+
+/* Fixed layers carry the emerald folds continuously behind the glass. */
+:root {
+  --mist: #ffffff73;
+  --edge: #ffffffda;
+  --glint: #ffffffac;
+  --muted: #224942;
+  --accent: #00483d;
+  --wash: #ffffff63;
+  --depth: #00554030;
+}
+[data-theme=dark] {
+  --mist: #001e1c77;
+  --edge: #baffed52;
+  --glint: #e2fff934;
+  --muted: #d2f5eb;
+  --accent: #a7ffdf;
+  --wash: #001f2059;
+  --depth: #000f0b5e;
+}
+#backdrop {
+  opacity: 1;
+  background:
+    radial-gradient(ellipse 58% 83% at 91% 116%,transparent 63%,#00785d65 72%,#e1fff977 73%,transparent 86%),
+    radial-gradient(ellipse 63% 86% at 11% 3%,transparent 52%,#00725f70 68%,#e7fffdd9 69%,transparent 79%),
+    linear-gradient(126deg,#00735e,#bff7e7 29%,#77cdb8 53%,#e1fff6 72%,#00876a);
+}
+[data-theme=dark] #backdrop {
+  background:
+    radial-gradient(ellipse 58% 83% at 91% 116%,transparent 57%,#009374 72%,#64ffda94 73%,#00725c 75%,transparent 86%),
+    radial-gradient(ellipse 63% 86% at 11% 3%,transparent 44%,#006e59 67%,#7bfde699 68%,#009a78 69%,transparent 79%),
+    linear-gradient(126deg,#004b42,#001a18 38%,#008269 58%,#003732 73%,#001411);
+}
+form,section,#stats,#status,.receipt,pre,header,.intro {
+  background: linear-gradient(132deg,var(--glint),transparent 34%,transparent 70%,#ffffff14),var(--mist);
+  border: 1px solid var(--edge);
+  border-bottom-color: color-mix(in srgb,var(--edge) 55%, transparent);
+  box-shadow: inset 0 1px 1px #ffffff70,inset 1px 0 1px #ffffff35,inset 0 -1px 2px #ffffff24,0 12px 38px var(--depth);
+  -webkit-backdrop-filter: blur(13px) saturate(145%);
+  backdrop-filter: blur(13px) saturate(145%);
+}
+header,.intro {background:linear-gradient(115deg,#002a24da,#004d41aa);border-color:#dafef949}
+header {border-width:0 0 1px}
+#status {border-radius:14px}
+#theme {background:var(--paper);backdrop-filter:blur(16px)}
+input,select,#username,#token,.field,#google,.secondary {
+  box-shadow:inset 0 1px 3px #002d2417;
+  border:1px solid var(--edge);
+  background:var(--wash);
+}
+.field input {background:transparent;border:0;box-shadow:none}
+.intro select {background:#003e37ab;color:white}
+option {color:var(--ink);background:var(--bg)}
+.receipt,pre {box-shadow:inset 0 1px 1px #ffffff36}
+@supports not (backdrop-filter:blur(1px)) {
+  form,section,#stats,#status,.receipt,pre {background:var(--bg)}
+}
