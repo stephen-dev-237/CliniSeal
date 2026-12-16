@@ -1,0 +1,13 @@
+{
+  "name":"cliniseal",
+  "private":true,
+  "type":"module",
+  "engines":{"node":">=24"},
+  "scripts":{
+    "start":"node server.js",
+    "test":"node --test",
+    "demo":"node demo.js",
+    "verify":"node verify.js",
+    "bench":"node benchmark.js"
+  }
+}

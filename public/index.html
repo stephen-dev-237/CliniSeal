@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CliniSeal · Evidence workspace</title>
+<link rel="stylesheet" href="/style.css"><script type="module" src="/app.js"></script>
+</head>
+<body><canvas id="backdrop"></canvas>
+<button id="theme" aria-label="Toggle theme">&#9790;</button>
+<div id="login">
+<aside><canvas id="art"></canvas><strong class="brand"><i></i>CliniSeal</strong>
+<div class="message"><h1>Medical evidence,<br><em>privately shared.</em></h1>
+<p>Share only what a claim requires. Verify every release.</p></div></aside>
+<article><form id="auth">
+<small>CLINISEAL &nbsp; / &nbsp; EVIDENCE PORTAL</small>
+<h1 id="title">Welcome back</h1><p id="hint">Sign in to your workspace.</p>
+<label for="username">Username</label>
+<input id="username" placeholder="Your username" autocomplete="username" required maxlength="32">
+<label for="password">Password</label>
+<div class="field"><input type="password" id="password" autocomplete="current-password" placeholder="Enter password" required maxlength="128"><button id="show" type="button">Show</button></div>
+<div id="invitation" hidden><label for="token">Role invitation</label><input type="password" id="token" placeholder="Paste your private link"></div>
+<p id="error" role="alert"></p>
+<button id="enter">Sign in &rarr;</button>
+<div class="or">or</div>
+<button type="button" id="google"><b>G</b> Sign in with Google</button>
+<div class="switch"><span id="prompt">New to CliniSeal?</span> <button type="button" id="create">Create one</button></div>
+<button type="button" id="quick" hidden>Continue with invitation &rarr;</button>
+</form></article></div>
+<div id="workspace" hidden><header><strong class="brand"><i></i>CliniSeal</strong><span id="role"></span><button id="refresh">Refresh</button><button id="logout">Sign out</button></header>
+<main>
+<div class="intro"><canvas id="banner"></canvas><div><small>SYNTHETIC CLAIM &nbsp; / &nbsp; CL-2048</small><h1>Evidence review</h1></div>
+<select id="lab" aria-label="Institution"><option value="lab">Lumen Lab</option><option value="lab2">Beacon Lab</option></select></div>
+<div id="stats"></div><div id="status" role="status">Connecting…</div>
+<div class="grid">
+<div>
+<section data-roles="lab"><small>LABORATORY</small><h2 id="report">Source report</h2>
+<div id="import"><label>Optional FHIR bundle<input type="file" accept=".json" id="bundle"></label></div><button data-action="issue">Sign report</button>
+<div id="edit"><select id="observation" aria-label="Observation"></select>
+<input id="value" aria-label="Corrected value" placeholder="Corrected value"><button data-action="correct">Sign correction</button></div><details><summary>Signing keys</summary><button data-action="rotate">Rotate key</button><input id="keyId" placeholder="Retired key ID" aria-label="Retired key ID"><button data-action="revoke" class="secondary">Revoke retired key</button></details></section>
+<section data-roles="payer"><small>INSURER</small><h2>Request evidence</h2>
+<select id="mode" aria-label="Disclosure policy"><option value="range">Hidden glucose · 100–150 mg/dL</option><option value="exact">Glucose and HbA1c · exact values</option></select>
+<button data-action="request">Send request</button></section>
+<section data-roles="payer patient hospital"><small>CLAIM WORKFLOW</small><h2>Requests</h2>
+<select id="request" aria-label="Request"></select><p id="scope"></p>
+<div data-roles="patient"><button data-action="grant">Allow once · 15 min</button> <button class="secondary" data-action="withdraw">Withdraw</button></div>
+<div data-roles="hospital"><button data-action="preview">Review proof</button> <button data-action="release" disabled>Release reviewed evidence</button></div>
+</section>
+</div>
+<div>
+<section data-roles="payer"><small>INSURER INBOX</small><h2>Received evidence</h2><div id="receipts"></div></section>
+<section><small>VERIFICATION</small><h2 id="outcome">Session details</h2><p id="summary"></p><details><summary>Technical details</summary><pre id="result">Select an action to inspect its result.</pre></details>
+<div data-roles="auditor"><button data-action="audit">Verify history</button> <button class="secondary" data-action="trust">Trust registry</button></div></section>
+</div>
+</div>
+</main></div></body></html>

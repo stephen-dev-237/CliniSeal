@@ -1,0 +1,7 @@
+services:
+  workflow:
+    build: .
+    command: ["node", "demo.js"]
+  checks:
+    build: .
+    command: ["node", "--test"]
